@@ -1,2 +1,1 @@
-# Repositorio-desasio-Dio-proprio
-tarefa desafio dio 
+Desenvolver uma aplicação front-end utilizando React para exibir um catálogo de produtos. O objetivo é aplicar os conceitos aprendidos no módulo, como criação de componentes reutilizáveis, uso de JSX, props, state, controle de formulários e ciclo de vida com o hook useEffect.
