@@ -9,7 +9,7 @@ function Card({nomeProduto,preco,descricao, imagem}) {
     return (
 
       <div className='Container' >
-        <div>{imagem}</div>
+        <div><img src={imagem} alt={nomeProduto} srcset="" /></div>
         <p>{nomeProduto}</p>
         <p>{descricao}</p>
         <p>R${preco}</p>

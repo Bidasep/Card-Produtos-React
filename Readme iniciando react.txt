@@ -5,4 +5,6 @@ npm create vite@latest my-app -- --template react ,  onde o my-app é o nome do 
 
 npm remove -D 'nome das dependencias'
 
+3 - remover tudo que nao for usar do projeto inicial.
 
+4 - 

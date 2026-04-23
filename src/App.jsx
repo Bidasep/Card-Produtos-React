@@ -13,34 +13,26 @@ function App() {
 
   const imgdescricao = 'https://placehold.co/600x400';
 
-  const mockProdutos = [
-    { id: 1, nomeProduto: 'Televisão', preco: '2999,99', descricao: ' 55 polegadas 4K ', imagem: reactLogo },
-    { id: 2, nomeProduto: 'Maquina de Lavar', preco: '999,99', descricao: 'Maquina de lavar 15kg', imagem: imgdescricao },
-    { id: 3, nomeProduto: 'Notebook', preco: '3999,99', descricao: 'Notebook intel core i7 14 geração', imagem: imgdescricao }
 
-  ];
+  /* Criar estado de loading */
 
+  const [produtos, setProdutos] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  /* usar o set state para gerar novos produtos, começar com 3 fixos para simular 
-  lembrar sempre do ID que precisa ser unico*/
-  const [produtos, setNovosprodutos] = useState([
-    { id: 1, nomeProduto: 'Televisão', preco: '2999,99', descricao: ' 55 polegadas 4K SmartTV', imagem: reactLogo },
-    { id: 2, nomeProduto: 'Maquina de Lavar', preco: '999,99', descricao: 'Maquina de lavar 15kg', imagem: imgdescricao },
-    { id: 3, nomeProduto: 'Notebook', preco: '3999,99', descricao: 'intel core i7 14 geração Tela Full HD', imagem: imgdescricao }
+  /* Simulação do use Efect para carregar os dados */
+  //useEffect simulando API
+  useEffect(() => {
+    setTimeout(() => {
+      const mockProdutos = [
+        { id: 1, nomeProduto: 'Televisão', preco: '2999,99', descricao: '55 polegadas 4K', imagem: reactLogo },
+        { id: 2, nomeProduto: 'Máquina de Lavar', preco: '999,99', descricao: '15kg', imagem: reactLogo },
+        { id: 3, nomeProduto: 'Notebook', preco: '3999,99', descricao: 'i7 14ª geração', imagem: reactLogo }
+      ];
 
-  ]);
-
-
-
-  /*   useEffect( () = > {
-  
-      {mockProdutos.map(produto => setNovosprodutos([...produtos, nova]))}
-  
-    }, []); */
-
-
-
-
+      setProdutos(mockProdutos);
+      setLoading(false);
+    }, 2000); // simula delay
+  }, []);
 
   /* adicionar novos produtos com use state */
   /*    logica para um novo produtos, com use StaticRange, começa em, '' para string ficar vazia */
@@ -68,11 +60,11 @@ function App() {
       nomeProduto: novoProduto.trim(),
       preco: novoPreco.trim(),
       descricao: novoDescricao.trim(),
-      imagem: imgdescricao,
+      imagem: reactLogo,
     }
 
     /* seta os novos produtos , pega o array antigo e adiciona os novos valores */
-    setNovosprodutos([...produtos, nova]);
+    setProdutos([...produtos, nova]);
 
     /* logica para deixar o campo em branco dos objetos */
     setNovoproduto('');
@@ -86,7 +78,13 @@ function App() {
 
   }
 
-  console.log(produtos)
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <p className="text-xl animate-pulse">Carregando produtos...</p>
+      </div>
+    );
+  }
 
 
 
@@ -96,6 +94,7 @@ function App() {
     <main>
 
       <h1>Novos Produtos </h1>
+
 
 
       <form onSubmit={handleSubmit} >
@@ -120,13 +119,21 @@ function App() {
 
 
       <div className='card'>
-
-        {produtos.map(produto => <Card key={produto.id} nomeProduto={produto.nomeProduto} preco={produto.preco} descricao={produto.descricao} imagem={produto.imgdescricao} />)}
-
+        {produtos.map(produto =>
+          <Card
+            key={produto.id}
+            nomeProduto={produto.nomeProduto}
+            preco={produto.preco}
+            descricao={produto.descricao}
+            imagem={produto.imagem}
+          />
+        )}
       </div>
 
 
-    </main>
+
+
+    </main >
   );
 }
 
